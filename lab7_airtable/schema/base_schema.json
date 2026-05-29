@@ -1,0 +1,50 @@
+{
+  "tables": [
+    {
+      "name": "Клиенты",
+      "fields": [
+        {"name": "Код клиента", "type": "autoNumber"},
+        {"name": "ФИО", "type": "singleLineText", "required": true},
+        {"name": "Email", "type": "email", "required": true},
+        {"name": "Телефон", "type": "phoneNumber"},
+        {"name": "Город", "type": "singleLineText"},
+        {"name": "Дата регистрации", "type": "date"},
+        {"name": "Статус", "type": "singleSelect"},
+        {"name": "Сумма покупок", "type": "currency"}
+      ]
+    },
+    {
+      "name": "Товары",
+      "fields": [
+        {"name": "Артикул", "type": "autoNumber"},
+        {"name": "Наименование", "type": "singleLineText", "required": true},
+        {"name": "Категория", "type": "singleSelect"},
+        {"name": "Цена", "type": "currency"},
+        {"name": "Количество на складе", "type": "number"},
+        {"name": "Описание", "type": "longText"}
+      ]
+    },
+    {
+      "name": "Заказы",
+      "fields": [
+        {"name": "Номер заказа", "type": "autoNumber"},
+        {"name": "Клиент", "type": "multipleRecordLinks"},
+        {"name": "Дата заказа", "type": "date"},
+        {"name": "Статус", "type": "singleSelect"},
+        {"name": "Вид оплаты", "type": "multipleSelects"},
+        {"name": "Итого", "type": "formula"}
+      ]
+    },
+    {
+      "name": "Позиции заказа",
+      "fields": [
+        {"name": "ID позиции", "type": "autoNumber"},
+        {"name": "Заказ", "type": "multipleRecordLinks"},
+        {"name": "Товар", "type": "multipleRecordLinks"},
+        {"name": "Количество", "type": "number"},
+        {"name": "Цена на момент заказа", "type": "lookup"},
+        {"name": "Сумма позиции", "type": "formula"}
+      ]
+    }
+  ]
+}
